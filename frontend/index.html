@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NomNom | Premium Food Delivery</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen" class="auth-wrapper">
+        <div class="auth-overlay"></div>
+        <div class="auth-card fade-in">
+            <!-- UPDATED NAME -->
+            <h1><i class="fas fa-utensils"></i> NomNom</h1>
+            <p>Premium Food Delivery Service</p>
+            <h3 id="auth-title" style="margin-bottom: 20px; color: var(--dark);">Welcome Back</h3>
+            
+            <div id="login-form">
+                <div class="input-group">
+                    <label>Email</label>
+                    <!-- REMOVED VALUE -->
+                    <input type="email" id="login-email" placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <!-- REMOVED VALUE -->
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" style="width:100%" onclick="login()">
+                    Login <i class="fas fa-arrow-right"></i>
+                </button>
+                <div class="auth-switch" onclick="toggleAuthMode('register')">New to NomNom? <span>Create Account</span></div>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" placeholder="john@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password">
+                </div>
+                <button class="btn btn-primary" style="width:100%" onclick="register()">Create Account</button>
+                <div class="auth-switch" onclick="toggleAuthMode('login')">Already have an account? <span>Login</span></div>
+            </div>
+            <p id="auth-error" style="color: var(--danger); margin-top: 15px; font-weight:600"></p>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="app-container hidden">
+        
+        <!-- Navbar -->
+        <nav class="navbar">
+            <!-- UPDATED LOGO -->
+            <div class="logo"><i class="fas fa-utensils"></i> NomNom</div>
+            <div class="nav-links">
+                <div class="user-welcome" id="user-display"></div>
+                <div class="nav-item active" onclick="showSection('menu')">Menu</div>
+                <div class="nav-item" onclick="showSection('history')">Orders</div>
+                <div class="nav-item hidden" id="admin-link" style="color: var(--primary)" onclick="showSection('admin')">Admin Panel</div>
+                <div class="nav-item" onclick="logout()"><i class="fas fa-sign-out-alt"></i></div>
+                <div class="cart-icon-wrapper" onclick="toggleCart()">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MENU SECTION -->
+        <section id="menu-section" class="fade-in">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Craving Something<br><span style="color:var(--primary)">Delicious?</span></h2>
+                    <p>Order from the best local restaurants with easy, on-demand delivery.</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('food-grid').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+                </div>
+            </div>
+
+            <div class="menu-header">
+                <h2>Popular Dishes</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="What are you craving?" onkeyup="filterMenu(this.value)">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div id="food-grid" class="food-grid">
+                <!-- Food Items Injected Here -->
+            </div>
+        </section>
+
+        <!-- ORDER HISTORY SECTION -->
+        <section id="history-section" class="hidden fade-in">
+            <div class="menu-header">
+                <h2>Your Orders</h2>
+            </div>
+            <div id="history-list" style="display:flex; flex-direction:column; gap:15px"></div>
+        </section>
+
+        <!-- ADMIN DASHBOARD SECTION -->
+        <section id="admin-section" class="hidden fade-in">
+            <div class="menu-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(46, 204, 113, 0.1); color:var(--success)"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-revenue">$0.00</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                    <div class="stat-info">
+                        <h3 id="stat-orders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Recent Orders</h3>
+            <div style="overflow-x: auto; margin-top:20px">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User ID</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-table">
+                        <!-- Rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="btn-icon" onclick="toggleCart()"><i class="fas fa-times" style="font-size:1.2em"></i></button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p style="text-align:center; color:var(--gray); margin-top:50px">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%; padding: 18px;" onclick="checkout()">
+                Checkout Now <i class="fas fa-chevron-right" style="margin-left:10px"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- REVIEWS MODAL -->
+    <div id="reviews-modal" class="modal-overlay hidden">
+        <div class="modal fade-in">
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+                <h2 id="review-title">Reviews</h2>
+                <button class="btn-icon" onclick="closeReviews()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="reviews-container" class="review-list"></div>
+            <div style="border-top:1px solid #eee; padding-top:20px; margin-top:20px">
+                <h4 style="margin-bottom:15px">Write a Review</h4>
+                <select id="new-rating" style="padding:12px; width:100%; margin:5px 0; border:2px solid #eee; border-radius:12px; font-weight:600">
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Good</option>
+                    <option value="3">⭐⭐⭐ Average</option>
+                    <option value="2">⭐⭐ Poor</option>
+                    <option value="1">⭐ Terrible</option>
+                </select>
+                <textarea id="new-comment" rows="3" style="width:100%; padding:15px; border:2px solid #eee; border-radius:12px; font-family:'Outfit'; margin-top:10px" placeholder="Share your experience..."></textarea>
+                <button class="btn btn-primary" style="margin-top:15px; width:100%" onclick="submitReview()">Post Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span>Action Successful</span></div>
+
+    <!-- Link to your JS file -->
+    <script src="app.js"></script>
+</body>
+</html>
